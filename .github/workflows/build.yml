@@ -19,8 +19,7 @@ jobs:
       - name: Scaffold Gradle project
         run: |
           cd app-src/MY_LIFE_PRO_Android
-          PKG=$(grep -r -m1 "^package" app/src/main --include="*.kt" --include="*.java" | sed 's/package //;s/;//;s/ //g' || true)
-          if [ -z "$PKG" ]; then PKG="com.mylifepro.app"; fi
+          PKG="com.mylifepro.app"
           echo "Package: $PKG"
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
